@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <script type="module">
+        import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
+    </script>
+    <meta charset="utf-8">
+    <title>Video Nesne Dedektifi</title>
+    <style>
+        /* Genel sayfa ayarları */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+            font-size: 17px;
+            color: #1e293b;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+
+        /* Ana başlık */
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+        }
+
+        /* Açıklama yazıları */
+        .kucuk {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* Satır düzeni */
+        .satir {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 14px 0;
+            flex-wrap: wrap;
+        }
+
+        /* Etiketler */
+        .etiket {
+            width: 110px;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        /* Butonlar */
+        button {
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* Kamera alanı */
+        #kapsayici {
+            position: relative;
+            width: 360px;
+            height: 240px;
+            border: 2px dashed #94a3b8;
+            border-radius: 14px;
+            overflow: visible;
+            margin-top: 18px;
+            background: #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Video */
+        #video {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 100;
+        }
+
+        /* Tuval ve algılama katmanı */
+        #tuval,
+        #katman {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Algılanan nesne kutusu */
+        .kutu {
+            position: absolute;
+            border: 3px solid #ef4444;
+            box-sizing: border-box;
+            border-radius: 5px;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Nesne etiketi */
+        .kutu span {
+            position: absolute;
+            left: -3px;
+            top: -25px;
+            color: white;
+            background: #ef4444;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+    </style>
+    <script type="module">
+        import { pipeline } from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2';
+    </script>
+</head>
+
+<body>
+    <h1>Video Nesne Dedektifi</h1>
+    <p class="kucuk">Bir video seçin; sayfa her karede nesneleri kutuyla işaretlesin.</p>
+
+    <div class="satir">
+        <input type="file" id="dosya" accept="video/*">
+        <button id="tek" disabled>Tek kare işle</button>
+        <button id="oynat" disabled>Duraklat</button>
+    </div>
+    <p id="durum">Bir video seçin.</p>
+
+    <div class="satir">
+        <span class="etiket">Eşik</span>
+        <input type="range" id="esik" min="0.01" max="1" step="0.01" value="0.50" disabled>
+        <b id="esik-deger">0.50</b>
+    </div>
+    <div class="satir">
+        <span class="etiket">Kare boyutu</span>
+        <input type="range" id="boyut" min="64" max="256" step="32" value="128" disabled>
+        <b id="boyut-deger">128</b>
+    </div>
+
+    <div id="kapsayici">
+        <video id="video" loop playsinline></video>
+        <canvas id="tuval" width="360" height="240">
+        </canvas>
+        <div id="katman"></div>
+    </div>
+
+
+</body>
+<script src="script.js" type="module">
+</script>
+
+</html>
