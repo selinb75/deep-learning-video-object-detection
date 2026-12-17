@@ -72,7 +72,7 @@ tespit sonuçlarının web ortamında görselleştirilmesi.
 
 ## Video
 
-
+```
 https://github.com/user-attachments/assets/3704194f-a0e7-423e-976e-90cf0192e386
 
-
+```
