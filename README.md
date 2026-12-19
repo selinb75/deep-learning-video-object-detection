@@ -70,9 +70,8 @@ Derin öğrenme modellerinin video işleme süreçlerine
 entegrasyonu, video karelerinin analiz edilmesi ve nesne
 tespit sonuçlarının web ortamında görselleştirilmesi.
 
-## Video
+## Proje Demosu
 
-```
 https://github.com/user-attachments/assets/3704194f-a0e7-423e-976e-90cf0192e386
 
-```
+
