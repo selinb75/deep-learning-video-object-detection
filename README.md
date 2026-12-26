@@ -74,4 +74,15 @@ tespit sonuçlarının web ortamında görselleştirilmesi.
 
 https://github.com/user-attachments/assets/3704194f-a0e7-423e-976e-90cf0192e386
 
+**Katkı Sağlayanlar:**
+
+- [Muhammet Öztürk](https://github.com/MuhammetOzturk)
+- [Selin Bıçakçı](https://github.com/selinb75)
+- [Semih Altınay](https://github.com/semihaltinay)
+- [Halil İbrahim Soydan](https://github.com/ibrahimhalilsoydan)
+- [Yusuf Koç](https://github.com/YusufKOC2022)
+- [Ali Cansu](https://github.com/)
+
+
+
 
